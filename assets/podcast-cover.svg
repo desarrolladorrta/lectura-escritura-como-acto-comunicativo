@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Lectura y escritura como acto comunicativo</title>
+  <desc id="desc">Un libro abierto conecta una burbuja de conversación con un lápiz, representando la lectura y la escritura.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf0"/>
+      <stop offset="1" stop-color="#f4e6b4"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18221d"/>
+      <stop offset="1" stop-color="#0b100e"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#000" flood-opacity=".42"/>
+    </filter>
+    <pattern id="grain" width="60" height="60" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="12" r="1" fill="#fff" opacity=".045"/>
+      <circle cx="43" cy="36" r="1" fill="#fff" opacity=".035"/>
+      <path d="M0 54 60 6" stroke="#fff" stroke-opacity=".018"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" rx="28" fill="url(#desk)"/>
+  <rect width="800" height="800" rx="28" fill="url(#grain)"/>
+  <circle cx="134" cy="144" r="90" fill="#0c6c3e" opacity=".28"/>
+  <circle cx="695" cy="657" r="150" fill="#f5804c" opacity=".12"/>
+  <path d="M76 248c0-67 54-121 121-121h112c67 0 121 54 121 121s-54 121-121 121h-36l-68 65 13-65h-21c-67 0-121-54-121-121Z" fill="#60ad45"/>
+  <path d="M153 224h198M153 269h145" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".92"/>
+  <g filter="url(#shadow)">
+    <path d="M89 482c122-49 230-31 311 40v207c-90-72-194-89-311-45Z" fill="url(#paper)"/>
+    <path d="M711 482c-122-49-230-31-311 40v207c90-72 194-89 311-45Z" fill="url(#paper)"/>
+    <path d="M400 522v207" stroke="#d2bb69" stroke-width="8"/>
+    <path d="M130 536c94-25 169-8 231 38M130 584c87-22 164-8 231 36M130 632c82-19 158-7 231 35M670 536c-94-25-169-8-231 38M670 584c-87-22-164-8-231 36M670 632c-82-19-158-7-231 35" fill="none" stroke="#0c6c3e" stroke-width="9" stroke-linecap="round" opacity=".67"/>
+  </g>
+  <g transform="rotate(-36 573 317)" filter="url(#shadow)">
+    <rect x="541" y="147" width="64" height="332" rx="10" fill="#f8a02b"/>
+    <rect x="541" y="147" width="64" height="70" rx="10" fill="#fadb24"/>
+    <path d="M541 479h64l-32 83Z" fill="#efe4bd"/>
+    <path d="m561 532 12 30 12-30Z" fill="#1b201d"/>
+    <path d="M573 220v224" stroke="#f5804c" stroke-width="9" opacity=".75"/>
+  </g>
+  <path d="M515 100c95 19 163 79 194 174" fill="none" stroke="#b9d539" stroke-width="11" stroke-linecap="round" stroke-dasharray="2 29"/>
+</svg>

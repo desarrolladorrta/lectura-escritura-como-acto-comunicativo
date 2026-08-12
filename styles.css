@@ -1,0 +1,466 @@
+:root {
+  color-scheme: dark;
+  --background: #101312;
+  --surface: #1b201d;
+  --surface-hover: #28302b;
+  --border: #3f4941;
+  --text: #ffffff;
+  --text-secondary: #c4cec7;
+  --green-dark: #0c6c3e;
+  --green: #60ad45;
+  --lime: #b9d539;
+  --orange: #f5804c;
+  --orange-light: #f8a02b;
+  --yellow: #fadb24;
+  --shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 28% 36%, rgba(12, 108, 62, 0.12), transparent 34rem),
+    var(--background);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ambient {
+  position: fixed;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(110px);
+}
+
+.ambient--green {
+  top: 12%;
+  left: 9%;
+  width: 34rem;
+  height: 34rem;
+  background: rgba(12, 108, 62, 0.1);
+}
+
+.ambient--orange {
+  right: 7%;
+  bottom: -8rem;
+  width: 25rem;
+  height: 25rem;
+  background: rgba(245, 128, 76, 0.055);
+}
+
+.podcast {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100% - 2rem, 42rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: clamp(2rem, 6vh, 4.5rem) 0 clamp(2rem, 6vh, 4rem);
+  flex-direction: column;
+  align-items: center;
+}
+
+.podcast__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-logo {
+  width: clamp(11.25rem, 26vw, 14.5rem);
+  height: auto;
+  opacity: 0.94;
+}
+
+.title-group {
+  margin-top: 2rem;
+}
+
+h1 {
+  max-width: 20ch;
+  margin: 0;
+  color: #ffffff;
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h1 span {
+  color: #ffffff;
+}
+
+.title-group p {
+  margin: 0.65rem 0 0;
+  color: var(--lime);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.cover {
+  width: min(100%, 25rem);
+  margin: clamp(1.75rem, 4vh, 2.5rem) 0 0;
+  overflow: hidden;
+  border: 1px solid rgba(185, 213, 57, 0.18);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.player {
+  width: 100%;
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  padding: 1.5rem;
+  border: 1px solid rgba(196, 206, 199, 0.16);
+  border-radius: 1rem;
+  background: rgba(27, 32, 29, 0.96);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+}
+
+.timeline {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.range {
+  --fill: 0%;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
+  background: transparent;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--lime) var(--fill), var(--border) var(--fill));
+}
+
+.range::-moz-range-track {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--lime) var(--fill), var(--border) var(--fill));
+}
+
+.range::-webkit-slider-thumb {
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.35rem;
+  appearance: none;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 1px rgba(185, 213, 57, 0.35);
+}
+
+.range::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 1px rgba(185, 213, 57, 0.35);
+}
+
+.range:focus-visible {
+  outline: 3px solid rgba(250, 219, 36, 0.8);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.time {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(3rem, 1fr) auto minmax(3rem, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.25rem, 1.2vw, 0.65rem);
+}
+
+.icon-button,
+.play-button {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.icon-button {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.icon-button:hover {
+  border-color: var(--border);
+  background: var(--surface-hover);
+  color: var(--lime);
+}
+
+.icon-button:active,
+.play-button:active {
+  transform: scale(0.92);
+}
+
+.icon-button:focus-visible,
+.play-button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.icon-button svg {
+  width: 1.55rem;
+  height: 1.55rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skip-button {
+  position: relative;
+  color: var(--text);
+}
+
+.skip-button svg {
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 2.2;
+}
+
+.skip-button span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: currentColor;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  transform: translate(-50%, -36%);
+}
+
+.speed-button {
+  justify-self: start;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.play-button {
+  width: 4.75rem;
+  height: 4.75rem;
+  padding: 0;
+  border: 0;
+  background: var(--green);
+  color: #071d0a;
+  box-shadow: 0 10px 25px rgba(96, 173, 69, 0.2);
+}
+
+.play-button:hover {
+  background: var(--lime);
+}
+
+.play-button svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.play-button .play-icon {
+  transform: translateX(2px);
+}
+
+.pause-icon,
+.is-playing .play-icon,
+.muted-icon,
+.is-muted .volume-icon {
+  display: none;
+}
+
+.is-playing .pause-icon,
+.is-muted .muted-icon {
+  display: block;
+}
+
+.volume-control {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.range--volume {
+  --fill: 100%;
+  width: clamp(3rem, 8vw, 5rem);
+}
+
+.status {
+  min-height: 1rem;
+  margin: 0.75rem 0 -0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 1rem;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 36rem) {
+  .podcast {
+    padding-top: 1.75rem;
+  }
+
+  .brand-logo {
+    width: 10.5rem;
+  }
+
+  .title-group {
+    margin-top: 1.5rem;
+  }
+
+  h1 {
+    font-size: clamp(1.45rem, 7vw, 1.8rem);
+  }
+
+  .player {
+    padding: 1.15rem 1rem 1rem;
+  }
+
+  .controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .transport {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.1rem;
+  }
+
+  .icon-button {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .play-button {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+
+  .volume-control {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  .speed-button {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .range--volume {
+    width: 4rem;
+  }
+}
+
+@media (max-height: 850px) and (min-width: 37rem) {
+  .podcast {
+    padding-top: 1.75rem;
+  }
+
+  .title-group {
+    margin-top: 1.25rem;
+  }
+
+  .cover {
+    width: min(100%, 20rem);
+    margin-top: 1.5rem;
+  }
+
+  .player {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
